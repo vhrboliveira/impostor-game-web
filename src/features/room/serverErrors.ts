@@ -11,6 +11,7 @@ const messages: Record<string, string> = {
   not_impostor: 'Só o impostor pode dar o palpite.',
   invalid_guess: 'Escolha uma das opções.',
   invalid_rounds: 'Escolha um número de rodadas válido.',
+  invalid_player: 'Esse jogador não está mais na sala.',
   invalid_message: 'O servidor não entendeu o pedido. Atualize a página.',
 }
 

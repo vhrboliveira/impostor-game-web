@@ -29,7 +29,8 @@ export function contentSecurityPolicy({ apiBaseUrl, wsBaseUrl }: CspOptions): st
     "style-src 'self' 'unsafe-inline'",
     `img-src ${images.join(' ')}`,
     `connect-src ${connect.join(' ')}`,
-    "media-src 'self'",
+    // blob: for the game sounds, played from blob URLs (src/shared/lib/sound.ts).
+    "media-src 'self' blob:",
     "font-src 'self'",
     "manifest-src 'self'",
     "worker-src 'self'",

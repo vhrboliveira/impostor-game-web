@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { HistoryNav, TurnCard, useHistoryCursor } from '@/features/history'
 import type { Turn } from '@/realtime/protocol'
-import { getPlayerName, isHost } from '@/realtime/selectors'
+import { getPlayerAvatar, getPlayerName, isHost } from '@/realtime/selectors'
 import { useSend } from '@/realtime/sendContext'
 import { vibrate } from '@/shared/lib/haptics'
 import actions from '@/shared/ui/ActionRow.module.css'
@@ -117,6 +117,8 @@ export function Questions({ snapshot, round }: PhaseProps) {
       <TurnCard
         askerName={getPlayerName(players, viewedTurn.askerId)}
         answererName={getPlayerName(players, viewedTurn.answererId)}
+        askerAvatar={getPlayerAvatar(players, viewedTurn.askerId)}
+        answererAvatar={getPlayerAvatar(players, viewedTurn.answererId)}
         question={viewedTurn.question}
         live={history.isViewingLatest}
       />
